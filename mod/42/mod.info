@@ -1,7 +1,7 @@
 name=Viewpoint - Arc A750 Stream Fix
 id=Viewpoint_ArcA750_StreamFix
 description=Avoids a frame stream wrap hang in Viewpoint 0.1.7 on Intel Arc A750.
-modversion=1.0.0
+modversion=1.0.1
 versionMin=42.22
 versionMax=42.22
 require=\ZombieBuddy,\Viewpoint,\Viewpoint_ArcPatch

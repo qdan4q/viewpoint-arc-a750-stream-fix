@@ -26,3 +26,5 @@ Copy the generated `build/Viewpoint_ArcA750_StreamFix` folder to `%USERPROFILE%\
 The earlier Java-agent version completed a two-minute test at 2560×1440 on Intel Arc A750, including movement in first person in the save that had previously frozen. This separate ZombieBuddy add-on was built and its Workshop package passed the in-game content validator. Its behavior still needs a separate in-game test.
 
 This repository contains the add-on's source and build files.
+
+Version 1.0.1 no longer checks exact class fingerprints. The add-on still relies on Viewpoint's internal fields and methods. Updates can change their behavior even when their names stay the same.
