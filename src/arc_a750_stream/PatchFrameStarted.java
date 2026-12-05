@@ -6,31 +6,35 @@ import java.lang.invoke.MethodType;
 import java.lang.invoke.VarHandle;
 import me.zed_0xff.zombie_buddy.Patch;
 
+// Inserting the code into the Stream of zombiebuddy
 @Patch(className = Main.STREAM, methodName = "frameStarted")
 public final class PatchFrameStarted {
-    private PatchFrameStarted() {}
-
     @Patch.OnEnter
     public static void enter() {
         rotateBeforeFrame();
     }
 
-    // Advice is inlined by ZombieBuddy, so its entry point must be publicly accessible.
     public static void rotateBeforeFrame() {
         if (!Main.enabled()) return;
         try {
             if ((int) Layout.BUFFER.get() == 0) return;
+            
             long size = (long) Layout.SIZE.get();
             long head = (long) Layout.HEAD.get();
-            // A frame already triggers a grow when it would exceed one quarter of the stream.
-            if (head >= size - (size >>> 2)) {
+
+            // Leave room for the next frame. Viewpoint grows the buffer before writing if a frame needs more than a quarter of its capacity.
+            if (head >= size - size / 4) {
+                // Replace it at the same size before writes wrap back to the start.
                 Layout.GROW.invokeExact(size);
             }
+
         } catch (Throwable error) {
             Main.disableRotation(error);
         }
     }
 
+// Look up Viewpoint's private FrameStream fields and grow(long) method once.
+// Reuse these handles to read the current buffer state and call grow when needed.
     private static final class Layout {
         static final VarHandle BUFFER;
         static final VarHandle SIZE;
