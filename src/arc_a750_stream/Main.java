@@ -10,9 +10,6 @@ public final class Main {
     public static void main(String[] args) {
         if (enabled) return;
         try {
-            var failed = Class.forName(FRAMES).getDeclaredField("failed");
-            failed.setAccessible(true);
-            failed.setBoolean(null, true);
             enabled = true;
             System.out.println(PREFIX + "Extra frames disabled and stream rotation enabled.");
         } catch (Exception error) {
